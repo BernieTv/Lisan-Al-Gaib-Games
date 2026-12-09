@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisan al-Gaib Games</title>
+<meta name="description" content="Two browser games from one swamp: The Weather Inside and Telepathy Love Robots.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23223a1c'/%3E%3Cellipse cx='32' cy='36' rx='19' ry='17' fill='%239ac23c'/%3E%3Cpath d='M13 26q-9-8-4-13q8 1 9 10zM51 26q9-8 4-13q-8 1-9 10z' fill='%239ac23c'/%3E%3Ccircle cx='25' cy='33' r='3' fill='%23241a10'/%3E%3Ccircle cx='39' cy='33' r='3' fill='%23241a10'/%3E%3Cpath d='M24 43q8 6 16 0' stroke='%23241a10' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;800&family=Alegreya:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{ /* layout: a storybook page pinned to a swamp at dusk; title sign on top, two framed covers side by side, the hosts standing either side */
+  --swamp:#16261a; --moss:#2f4a24; --ogre:#9ac23c; --mud:#5a3d22; --bark:#3a2715; --page:#efe2bd; --ink:#241a10; --braid:#c8501e; --glow:#e9f27a;
+  --display:'Grenze Gotisch','UnifrakturCook',Georgia,serif; --body:'Alegreya',Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--swamp);color:var(--page);font-family:var(--body);font-size:18px;line-height:1.45;min-height:100%;overflow-x:hidden}
+#flies{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.sky{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60% 40% at 78% 8%,rgba(233,242,122,.22),transparent 70%),
+  radial-gradient(120% 60% at 50% 110%,#0c1710 30%,transparent 70%),
+  linear-gradient(#27402a,#16261a 55%,#0f1c13)}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 20px 56px;display:flex;flex-direction:column;gap:28px}
+header{display:grid;grid-template-columns:minmax(110px,190px) 1fr minmax(110px,190px);align-items:end;gap:12px}
+.host{position:relative;display:flex;flex-direction:column;align-items:center}
+.host svg{width:100%;height:auto;display:block}
+.say{background:var(--page);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 12px;font-style:italic;font-size:16px;line-height:1.25;margin-bottom:8px;position:relative;max-width:210px;text-wrap:balance}
+.say:after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0;border-top-width:11px}
+.sign{text-align:center;background:linear-gradient(#6b4a2a,#4d341c);border:4px solid var(--ink);border-radius:10px 14px 9px 16px;padding:16px 18px 18px;box-shadow:0 8px 0 var(--bark),0 14px 26px rgba(0,0,0,.5);position:relative;transform:rotate(-1.2deg)}
+.sign:before,.sign:after{content:"";position:absolute;top:10px;width:11px;height:11px;border-radius:50%;background:#b9a98a;border:2px solid var(--ink)}
+.sign:before{left:10px}.sign:after{right:10px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,7.4vw,84px);line-height:.92;margin:0;color:var(--ogre);text-shadow:3px 3px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);letter-spacing:.01em;text-wrap:balance}
+h1 small{display:block;font-size:.42em;color:var(--page);letter-spacing:.18em;margin-top:8px}
+.tag{margin:10px 0 0;font-style:italic;color:#f3e7c6;font-size:19px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+a.game{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--page);border:4px solid var(--ink);border-radius:8px 14px 10px 16px;padding:12px 12px 16px;box-shadow:0 10px 0 var(--bark),0 18px 30px rgba(0,0,0,.55);transition:transform .18s,box-shadow .18s}
+a.game:nth-child(1){transform:rotate(-.8deg)} a.game:nth-child(2){transform:rotate(.9deg)}
+a.game:hover,a.game:focus-visible{transform:translateY(-8px) rotate(0);box-shadow:0 18px 0 var(--bark),0 30px 40px rgba(0,0,0,.6),0 0 0 5px var(--glow);outline:none}
+.cover{border:3px solid var(--ink);border-radius:5px;overflow:hidden;aspect-ratio:16/10;background:#000}
+.cover svg{width:100%;height:100%;display:block}
+.game h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.4vw,38px);line-height:1;margin:14px 4px 4px}
+.game p{margin:0 4px;font-size:17px}
+.go{margin:12px 4px 0;align-self:flex-start;font-family:var(--display);font-weight:500;font-size:22px;background:var(--ogre);border:3px solid var(--ink);border-radius:999px;padding:3px 18px 5px;box-shadow:0 4px 0 var(--ink)}
+a.game:hover .go{background:var(--glow)}
+.ogre{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,560px);justify-content:center;align-items:center;gap:26px}
+.ogre svg{width:100%;height:auto;display:block}
+.joke{background:var(--page);color:var(--ink);border:4px solid var(--ink);border-radius:22px 26px 20px 28px;padding:16px 20px 14px;position:relative;box-shadow:0 8px 0 var(--bark)}
+.joke:before{content:"";position:absolute;left:-22px;top:46%;border:12px solid transparent;border-right-color:var(--ink);border-left:0;border-right-width:20px}
+.joke .n{font-family:var(--display);font-size:18px;letter-spacing:.12em;color:var(--mud);text-transform:uppercase}
+.joke p{margin:4px 0 10px;font-size:21px;line-height:1.35;text-wrap:pretty}
+.joke button{font-family:var(--display);font-weight:500;font-size:19px;background:var(--ogre);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:2px 16px 4px;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.joke button:hover,.joke button:focus-visible{background:var(--glow);outline:none}
+.joke button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.chapter{font-family:var(--display);font-size:18px;letter-spacing:.14em;color:var(--mud);margin:10px 4px -8px;text-transform:uppercase}
+footer{text-align:center;color:#a9b89a;font-size:15px;font-style:italic}
+.rain i{animation:fall 1s linear infinite}
+@keyframes fall{to{transform:translate(-14px,60px)}}
+.bob{animation:bob 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
+.bob2{animation:bob 1.1s ease-in-out -.55s infinite alternate;transform-origin:50% 100%}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+.ear{animation:ear 2.6s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes ear{0%,86%,100%{transform:rotate(0)}92%{transform:rotate(-14deg)}}
+@media (max-width:760px){
+  header{grid-template-columns:1fr 1fr}.sign{grid-column:1/-1;order:-1}
+  .ogre{grid-template-columns:1fr;justify-items:center}.ogre svg{max-width:190px}.joke:before{left:50%;top:-22px;margin-left:-12px;border:12px solid transparent;border-bottom-color:var(--ink);border-top:0;border-bottom-width:20px}
+  .shelf{grid-template-columns:1fr}.host svg{max-width:170px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div><canvas id="flies"></canvas>
+<main>
+<header>
+  <div class="host">
+    <div class="say">Ooh! Ooh! Pick one! I already played both. Twice. I'm a very fast donkey.</div>
+    <!-- the donkey -->
+    <svg viewBox="0 0 200 210" role="img" aria-label="A grey donkey with a huge grin">
+      <ellipse cx="100" cy="200" rx="70" ry="8" fill="rgba(0,0,0,.4)"/>
+      <g stroke="#241a10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M58 196v-44M82 198v-40M122 198v-40M146 196v-44" stroke-width="15" stroke="#241a10"/>
+        <path d="M58 196v-44M82 198v-40M122 198v-40M146 196v-44" stroke-width="9" stroke="#8d8a86"/>
+        <path d="M150 128q26 6 22 36" fill="none" stroke-width="6"/><path d="M172 164l-5 12 10-3z" fill="#3b3836"/>
+        <ellipse cx="104" cy="138" rx="56" ry="34" fill="#9a9793"/>
+        <ellipse cx="104" cy="150" rx="40" ry="18" fill="#c9c5bd" stroke="none"/>
+        <path class="ear" d="M52 62q-16-46 6-58q14 22 12 54z" fill="#9a9793"/><path class="ear" d="M56 56q-8-28 2-40q6 18 6 38z" fill="#e6a6a0" stroke="none"/>
+        <path d="M84 58q8-48 30-50q6 26-10 56z" fill="#9a9793"/><path d="M92 54q6-26 18-34q0 18-8 36z" fill="#e6a6a0" stroke="none"/>
+        <path d="M40 70q0-22 32-24q34 0 36 30q8 46-22 62q-34 14-48-20q-6-22 2-48z" fill="#9a9793"/>
+        <path d="M38 104q4 38 40 34q30-6 30-36q-36 16-70 2z" fill="#d9d4ca"/>
+        <path d="M60 46q8-12 22-4q-4 10-22 4z" fill="#3b3836"/>
+        <ellipse cx="56" cy="76" rx="11" ry="13" fill="#fff"/><ellipse cx="86" cy="74" rx="11" ry="13" fill="#fff"/>
+        <circle cx="59" cy="79" r="5" fill="#241a10" stroke="none"/><circle cx="89" cy="77" r="5" fill="#241a10" stroke="none"/>
+        <path d="M44 60q10-8 20-2M78 58q10-8 20 0" fill="none"/>
+        <path d="M48 112q24 18 52 0q-2 20-26 22q-22 0-26-22z" fill="#5a1d1d"/>
+        <path d="M52 114q22 12 44 0v8q-22 10-44 0z" fill="#fff" stroke-width="2.5"/><path d="M63 118v8M74 120v8M85 118v8" stroke-width="2"/>
+        <circle cx="60" cy="102" r="2.4" fill="#241a10" stroke="none"/><circle cx="84" cy="101" r="2.4" fill="#241a10" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+  <div class="sign">
+    <h1>Lisan al-Gaib<small>GAMES</small></h1>
+    <p class="tag">Games are like onions. They have layers. Peel one.</p>
+  </div>
+  <div class="host">
+    <div class="say">Two tales on the shelf tonight. Click a cover and step inside.</div>
+    <!-- the ogre princess -->
+    <svg viewBox="0 0 200 210" role="img" aria-label="An ogre princess in a green dress with a red braid and a small crown">
+      <ellipse cx="100" cy="200" rx="62" ry="8" fill="rgba(0,0,0,.4)"/>
+      <g stroke="#241a10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M58 200q4-70 20-92h44q16 22 20 92z" fill="#3f7d3a"/>
+        <path d="M100 110v90M80 150q20 10 40 0" fill="none" stroke="#2a5a2a" stroke-width="3"/>
+        <path d="M70 116q-22 18-18 50" fill="none" stroke-width="16" stroke="#241a10"/><path d="M70 116q-22 18-18 50" fill="none" stroke-width="10" stroke="#3f7d3a"/>
+        <path d="M130 116q24 10 26 -22" fill="none" stroke-width="16" stroke="#241a10"/><path d="M130 116q24 10 26 -22" fill="none" stroke-width="10" stroke="#3f7d3a"/>
+        <circle cx="52" cy="168" r="9" fill="#9ac23c"/><circle cx="156" cy="92" r="9" fill="#9ac23c"/>
+        <path d="M72 108h56l-6 16h-44z" fill="#e2c15a"/>
+        <path d="M134 50q30 30 14 84q-6 16-18 12q14-40-6-80z" fill="#c8501e"/>
+        <path d="M138 80l14 4M140 100l13 2M137 120l12 2" stroke="#7a2c0e" stroke-width="3"/>
+        <path d="M54 64q-18-6-20-20q14-2 24 8zM146 64q18-6 20-20q-14-2-24 8z" fill="#9ac23c"/>
+        <ellipse cx="100" cy="72" rx="48" ry="42" fill="#9ac23c"/>
+        <path d="M54 62q4-36 46-38q42 2 46 38q-20-22-46-20q-26-2-46 20z" fill="#c8501e"/>
+        <path d="M80 26l4-18 9 12 7-16 7 16 9-12 4 18z" fill="#e2c15a"/><circle cx="100" cy="20" r="3.4" fill="#c23a5a" stroke-width="2"/>
+        <ellipse cx="82" cy="70" rx="9" ry="10" fill="#fff"/><ellipse cx="118" cy="70" rx="9" ry="10" fill="#fff"/>
+        <circle cx="84" cy="72" r="4.6" fill="#3a6fa8" stroke-width="2.4"/><circle cx="116" cy="72" r="4.6" fill="#3a6fa8" stroke-width="2.4"/>
+        <path d="M70 56q12-8 22-2M108 54q10-6 22 2" fill="none"/>
+        <path d="M94 84q6 6 12 0" fill="none" stroke-width="3"/>
+        <path d="M78 94q22 16 44 0" fill="none"/><path d="M78 94q22 8 44 0" fill="#fff" stroke-width="2.5"/>
+        <circle cx="68" cy="86" r="5" fill="#e88a8a" stroke="none" opacity=".6"/><circle cx="132" cy="86" r="5" fill="#e88a8a" stroke="none" opacity=".6"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="ogre" aria-label="The ogre tells a joke">
+  <!-- the ogre, arms crossed, unimpressed -->
+  <svg viewBox="0 0 240 250" role="img" aria-label="A green ogre standing with his arms crossed">
+    <ellipse cx="120" cy="240" rx="88" ry="9" fill="rgba(0,0,0,.4)"/>
+    <g stroke="#241a10" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M84 238v-34M156 238v-34" stroke-width="30"/><path d="M84 236v-32M156 236v-32" stroke="#6b4a2a" stroke-width="21"/>
+      <path d="M62 236h40M138 236h40" stroke-width="16"/><path d="M62 236h40M138 236h40" stroke="#3a2715" stroke-width="8"/>
+      <path d="M44 208q-14-58 14-88q22-14 62-14t62 14q28 30 14 88q-76 20-152 0z" fill="#e9dfc4"/>
+      <path d="M44 208q-12-54 8-84q14 4 26 0q-10 50 2 92q-20-2-36-8zM196 208q12-54-8-84q-14 4-26 0q10 50-2 92q20-2 36-8z" fill="#6b4a2a"/>
+      <path d="M100 108q20 16 40 0v14q-20 12-40 0z" fill="#9ac23c"/>
+      <!-- crossed arms -->
+      <path d="M50 132q-20 30 6 46q40 12 96-2" fill="none" stroke-width="34"/><path d="M50 132q-20 30 6 46q40 12 96-2" fill="none" stroke="#e9dfc4" stroke-width="25"/>
+      <path d="M190 132q20 30-6 46q-40 12-96-2" fill="none" stroke-width="34"/><path d="M190 132q20 30-6 46q-40 12-96-2" fill="none" stroke="#e9dfc4" stroke-width="25"/>
+      <path d="M72 160q8 16 26 18" fill="none" stroke="#b9ad8e" stroke-width="3"/>
+      <ellipse cx="160" cy="172" rx="17" ry="13" fill="#9ac23c"/><path d="M152 164v12M160 162v13M168 164v12" stroke-width="2.5"/>
+      <ellipse cx="80" cy="172" rx="17" ry="13" fill="#9ac23c"/><path d="M72 164v12M80 162v13M88 164v12" stroke-width="2.5"/>
+      <!-- head -->
+      <path d="M64 50q-10-22-26-18q-6 6 2 12l20 18zM176 50q10-22 26-18q6 6-2 12l-20 18z" fill="#9ac23c"/>
+      <ellipse cx="38" cy="32" rx="9" ry="6" fill="#7da22c"/><ellipse cx="202" cy="32" rx="9" ry="6" fill="#7da22c"/>
+      <path d="M62 62q0-46 58-48q58 2 58 48q4 52-58 54q-62-2-58-54z" fill="#9ac23c"/>
+      <path d="M84 46q14-10 28 0M128 46q14-10 28 0" fill="none" stroke-width="6"/>
+      <ellipse cx="98" cy="60" rx="10" ry="8" fill="#fff"/><ellipse cx="142" cy="60" rx="10" ry="8" fill="#fff"/>
+      <circle cx="100" cy="61" r="4.4" fill="#5a3d22" stroke-width="2.4"/><circle cx="140" cy="61" r="4.4" fill="#5a3d22" stroke-width="2.4"/>
+      <path d="M88 52h20M132 52h20" stroke-width="5"/>
+      <path d="M108 70q-6 10 4 14h16q10-4 4-14" fill="#a8cf48"/>
+      <path d="M92 94q28 8 54-6" fill="none"/><path d="M146 88q6 0 8-6" fill="none" stroke-width="3"/>
+    </g>
+  </svg>
+  <div class="joke"><div class="n" id="jn">Joke</div><p id="jt"></p><button id="jb" type="button">Tell me another</button></div>
+</section>
+
+<section class="shelf" aria-label="Games">
+  <a class="game" href="https://the-weather-inside.vercel.app/">
+    <div class="cover">
+      <!-- cover: a small figure with a red scarf under one lamp, rain, thoughts closing in -->
+      <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A lone figure with a red scarf under a street lamp in the rain, surrounded by shadowy thoughts">
+        <defs><radialGradient id="lamp" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset=".45" stop-color="#c9803a" stop-opacity=".35"/><stop offset="1" stop-color="#101827" stop-opacity="0"/></radialGradient>
+          <pattern id="cob" width="34" height="17" patternUnits="userSpaceOnUse"><rect width="34" height="17" fill="#27304a"/><rect x="1" y="1" width="15" height="7" rx="2" fill="#3a466a"/><rect x="18" y="1" width="15" height="7" rx="2" fill="#333f60"/><rect x="-7" y="10" width="15" height="6" rx="2" fill="#37436a"/><rect x="10" y="10" width="15" height="6" rx="2" fill="#2f3a5c"/><rect x="27" y="10" width="15" height="6" rx="2" fill="#3a466a"/></pattern></defs>
+        <rect width="480" height="300" fill="#131a2c"/><path d="M0 120h480v180H0z" fill="url(#cob)"/><rect width="480" height="300" fill="#0d1322" opacity=".45"/>
+        <ellipse cx="240" cy="200" rx="250" ry="150" fill="url(#lamp)"/>
+        <g stroke="#0b0d14" stroke-width="3" stroke-linejoin="round">
+          <path d="M150 228V70q0-22 26-22" fill="none" stroke-width="7"/><path d="M168 44h22l-4 22h-14z" fill="#ffe9a8"/>
+          <g fill="#aeb7c9" opacity=".9"><path d="M60 214q-4-40 18-42q22 2 18 42z"/><path d="M372 190q-4-40 18-42q22 2 18 42z"/><path d="M316 268q-5-46 20-48q25 2 20 48z"/><path d="M106 284q-5-46 20-48q25 2 20 48z"/><path d="M420 262q-4-36 16-38q20 2 16 38z"/></g>
+          <g fill="#0b0d14" stroke="none"><circle cx="72" cy="188" r="3"/><circle cx="84" cy="188" r="3"/><circle cx="384" cy="164" r="3"/><circle cx="396" cy="164" r="3"/><circle cx="329" cy="238" r="3.4"/><circle cx="343" cy="238" r="3.4"/><circle cx="119" cy="254" r="3.4"/><circle cx="133" cy="254" r="3.4"/><circle cx="431" cy="238" r="3"/><circle cx="441" cy="238" r="3"/></g>
+          <ellipse cx="242" cy="232" rx="26" ry="8" fill="rgba(0,0,0,.5)" stroke="none"/>
+          <path d="M232 230v-20M250 230v-20" stroke-width="9"/><path d="M222 176q18-8 38 0l6 40q-24 10-50 0z" fill="#2f605b"/>
+          <path d="M224 176q-34 4-62 26" fill="none" stroke="#0b0d14" stroke-width="10"/><path d="M224 176q-34 4-62 26" fill="none" stroke="#e8502f" stroke-width="5.5"/>
+          <ellipse cx="241" cy="176" rx="14" ry="6" fill="#e8502f"/><circle cx="243" cy="160" r="12" fill="#d6a983"/><path d="M231 160q0-16 14-15q12 2 10 12q-12-4-17 6z" fill="#101014"/>
+          <path d="M256 190l26-10" stroke-width="8"/><path d="M256 190l26-10" stroke="#356b66" stroke-width="4"/><rect x="278" y="172" width="18" height="6" fill="#2b2d33"/>
+        </g>
+        <path d="M300 174l80-30" stroke="#fff0c0" stroke-width="4" stroke-linecap="round"/><path d="M300 174l80-30" stroke="#ffa03c" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+        <g class="rain" stroke="#bcd3ee" stroke-width="1.6" opacity=".5"><i></i>
+          <path d="M40 -40l-14 60M120 -10l-14 60M200 -50l-14 60M270 0l-14 60M350 -30l-14 60M430 -55l-14 60M470 20l-14 60M80 60l-14 60M160 90l-14 60M310 80l-14 60M400 110l-14 60M230 130l-14 60M30 150l-14 60M450 190l-14 60M130 200l-14 60M360 220l-14 60"><animateTransform attributeName="transform" type="translate" from="0 0" to="-14 60" dur=".5s" repeatCount="indefinite"/></path></g>
+        <rect width="480" height="300" fill="none" stroke="#0b0d14" stroke-width="0"/>
+      </svg>
+    </div>
+    <div class="chapter">Chapter one · a rainy square, 3:47 a.m.</div>
+    <h2>The Weather Inside</h2>
+    <p>An endless shooter painted in oils. Your own worst thoughts come at you in the rain while a sad radio plays. Shoot them. Feel better. Somehow.</p>
+    <span class="go">Step inside →</span>
+  </a>
+
+  <a class="game" href="https://telepathy-love-robots.vercel.app/">
+    <div class="cover">
+      <!-- cover: two robots mid-dance, a heart signal passing between their antennas -->
+      <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Two robots dancing on a pink stage with a heart passing between their antennas">
+        <defs><radialGradient id="spot" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#ff86b4" stop-opacity=".75"/><stop offset=".6" stop-color="#6e4560" stop-opacity=".3"/><stop offset="1" stop-color="#150d1f" stop-opacity="0"/></radialGradient></defs>
+        <rect width="480" height="300" fill="#150d1f"/><rect width="480" height="300" fill="url(#spot)"/>
+        <g fill="none" stroke="#bac7ff" stroke-width="2" opacity=".55"><path d="M196 74q22-26 44 0t44 0"/><path d="M186 58q27-34 54 0t54 0" opacity=".6"/><path d="M176 42q32-42 64 0t64 0" opacity=".3"/></g>
+        <path d="M240 96c-10-16-30-4-20 12l20 20 20-20c10-16-10-28-20-12z" fill="#ff86b4" stroke="#150d1f" stroke-width="3"><animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="1.1s" repeatCount="indefinite" additive="sum"/></path>
+        <ellipse cx="240" cy="270" rx="210" ry="18" fill="#1d1330"/><ellipse cx="240" cy="268" rx="190" ry="12" fill="#ffd4ab" opacity=".25"/>
+        <g stroke="#150d1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <g class="bob">
+            <path d="M128 262l-6-46M162 262l12-44" stroke-width="13"/><path d="M128 262l-6-46M162 262l12-44" stroke="#a9e4d8" stroke-width="7"/>
+            <rect x="104" y="142" width="84" height="80" rx="16" fill="#a9e4d8"/><rect x="120" y="160" width="52" height="26" rx="6" fill="#1d1330"/><path d="M128 174h8l5-9 7 16 6-11h10" fill="none" stroke="#ff86b4" stroke-width="3"/>
+            <path d="M104 160l-34-30" stroke-width="13"/><path d="M104 160l-34-30" stroke="#a9e4d8" stroke-width="7"/><path d="M188 160l40 22" stroke-width="13"/><path d="M188 160l40 22" stroke="#a9e4d8" stroke-width="7"/>
+            <rect x="114" y="84" width="64" height="52" rx="14" fill="#f5eff9"/><circle cx="134" cy="108" r="7" fill="#150d1f"/><circle cx="160" cy="108" r="7" fill="#150d1f"/><circle cx="136" cy="106" r="2.4" fill="#fff" stroke="none"/><circle cx="162" cy="106" r="2.4" fill="#fff" stroke="none"/><path d="M138 124q9 6 18 0" fill="none" stroke-width="3"/>
+            <path d="M146 84V62"/><circle cx="146" cy="58" r="6" fill="#ff86b4"/>
+          </g>
+          <g class="bob2">
+            <path d="M318 262l-12-44M352 262l6-46" stroke-width="13"/><path d="M318 262l-12-44M352 262l6-46" stroke="#ffd4ab" stroke-width="7"/>
+            <rect x="292" y="142" width="84" height="80" rx="16" fill="#ffd4ab"/><rect x="308" y="160" width="52" height="26" rx="6" fill="#1d1330"/><path d="M334 166c-4-6-12-2-8 5l8 8 8-8c4-7-4-11-8-5z" fill="#ff86b4" stroke="none"/>
+            <path d="M292 160l-40 22" stroke-width="13"/><path d="M292 160l-40 22" stroke="#ffd4ab" stroke-width="7"/><path d="M376 160l34-30" stroke-width="13"/><path d="M376 160l34-30" stroke="#ffd4ab" stroke-width="7"/>
+            <rect x="302" y="84" width="64" height="52" rx="14" fill="#f5eff9"/><circle cx="320" cy="108" r="7" fill="#150d1f"/><circle cx="346" cy="108" r="7" fill="#150d1f"/><circle cx="322" cy="106" r="2.4" fill="#fff" stroke="none"/><circle cx="348" cy="106" r="2.4" fill="#fff" stroke="none"/><path d="M324 124q9 6 18 0" fill="none" stroke-width="3"/>
+            <path d="M334 84V62"/><circle cx="334" cy="58" r="6" fill="#bac7ff"/>
+          </g>
+        </g>
+        <g fill="#f6bdd3"><circle cx="60" cy="60" r="3"/><circle cx="420" cy="48" r="4"/><circle cx="90" cy="120" r="2"/><circle cx="400" cy="120" r="2.5"/><circle cx="36" cy="180" r="2.5"/><circle cx="446" cy="196" r="3"/></g>
+      </svg>
+    </div>
+    <div class="chapter">Chapter two · a very small dance floor</div>
+    <h2>Telepathy Love Robots</h2>
+    <p>Six dances, one song, and robots who feel things in their servos. Pick a routine and watch every joint hit its mark.</p>
+    <span class="go">Step inside →</span>
+  </a>
+</section>
+<footer>A fan-made front page, drawn by hand in a swamp. Not affiliated with any film studio. Mind the mud.</footer>
+</main>
+<script>
+// the ogre's hundred jokes: a random one on every visit, never the same twice in a row
+(()=>{const J=["\"Why do you live in a swamp?\" Because in the city they charge rent for this much quiet.", "Donkey asked, \"Are we there yet?\" I said no. That was the longest joke of my life.", "Ogres are like onions. Not the layers. Everyone cries, and we still end up in the salad.", "I bought a KEEP OUT sign. Now visitors read it first and then come in. Progress.", "\"Doctor, everyone is afraid of me.\" \"Next!\" \"Doctor, where are you going?\"", "Donkey says he knows how to be quiet. Nobody has been able to confirm it.", "Fiona asked for romance, so I lit a candle. It was made of earwax, but I lit it.", "A prince came to rescue the princess. She rescued him from the dragon, the tower and his illusions.", "\"Why three locks on your door?\" One for thieves. Two for Donkey.", "I am not fat. I just have a lot of layers.", "Donkey set an alarm for six in the morning. Now my swamp has two alarms and both of them scream.", "\"Mirror, mirror on the wall, who is the fairest of them all?\" \"Let's change the subject.\"", "I'm on a diet. I only eat what didn't run away in time.", "\"Do you believe in love at first sight?\" I do. That's why I walk around looking at the ground.", "The cat in boots made the big eyes at me. I gave him my dinner, my blanket and the wifi password.", "There is no bad weather in a swamp. There are only guests.", "Donkey said, \"I've been quiet for five whole minutes!\" It took him six minutes to tell me.", "The gingerbread man joined a gym. The trainer said, \"Main thing is, don't crumble on the first set.\"", "\"Which way to the library?\" Not through my swamp. Around is three days. Read the signs.", "The dragon fell in love with Donkey. Since then I am surprised by nothing and I plan nothing.", "Fiona asked what I wanted for my birthday. I said silence. They gave Donkey a drum.", "\"Why are you so green?\" Organic produce.", "I bought Donkey a satnav. Now there are two of them saying \"in one hundred yards, turn left\".", "The little lord ordered a full-length portrait. The painter fit it on a postcard.", "I'm not angry. I just haven't had lunch. Or breakfast. And you're standing on my lawn.", "\"Do you have a dream?\" I do. A taller fence.", "Donkey learned to whistle. The swamp frogs have filed a group complaint.", "Three little pigs built a house on my swamp. Now I have three pigs, one house and no patience.", "A fairy offered me one wish. I wished she would leave. It worked. I recommend her.", "\"Why don't ogres go to the theatre?\" We do. It's just closed for repairs afterwards.", "Fiona's cooking is so good that even the flies bring their own.", "Donkey asked me what personal space means. He asked directly into my ear.", "The blind mice picked my wallpaper. Now I understand the dark glasses.", "\"Can you swim?\" Nobody swims in a swamp. In a swamp you relax vertically.", "The wooden boy said he liked my cooking. His nose hit the far wall.", "I bought a spa membership. Turns out I already live there.", "\"Donkey, be quiet for one minute.\" \"Starting from which second?\"", "There is a wolf in a nightgown in my bed. He says he has a reservation.", "I went to an anger management course. The course has closed.", "The fairy godmother sells happiness in bottles. Small print: happiness not included.", "\"What does the swamp smell like?\" Home. Stop making that face.", "Donkey sings on the road. The road got shorter, because we walked faster to end it.", "A knight came to defeat me. He left with a soup recipe and a mild concussion.", "Prince Handsome spent three hours on his hair. The wind did it in three seconds.", "\"What do you do on weekends?\" Same as weekdays. But I enjoy it.", "I told Donkey that silence is golden. He asked, \"At what exchange rate?\"", "I wrote BEWARE OF OGRE on the door. The postman added, \"and his tea is terrible\".", "The dragon breathed on the barbecue. No barbecue. No grill. No forest next door, either.", "\"Why don't you get a dog?\" I already have a donkey. He doesn't listen either.", "Fiona said, \"We need to talk.\" For the first time ever, I invited Donkey over myself.", "My favourite genre is comedy. That's the one where the guests leave.", "Donkey counts sheep to fall asleep. Out loud. The sheep can't sleep either.", "\"Are you an optimist?\" Of course. I believe things will get worse, but not today.", "The dwarfs came to collect their princess. Seven of them. Not one took his shoes off.", "I don't read reviews of my swamp. I eat them, along with the tourists. Joking. Probably.", "The cat in boots showed up without his boots. He says it's casual Friday.", "\"Donkey, where are you going?\" \"Following you.\" \"I'm not going anywhere.\" \"That confused me too.\"", "Ogres don't own alarm clocks. Our personality wakes us up.", "I asked the mirror to show me the finest kingdom. It showed me the door.", "Fiona kicked a man in tights across a clearing. I knew I'd marry her before he landed.", "\"What's in the soup?\" Don't ask and I won't lie.", "Donkey suggested the quiet game. He lost on the word \"go\".", "The king turned into a frog. The swamp welcomed him like family and pawned the crown.", "The gingerbread man yelled, \"You're a monster!\" I said, \"And you're dessert. We all have a role.\"", "\"Why don't you smile in photos?\" I am smiling. That's it. That's the one.", "I bought a WELCOME mat. I put it face down.", "Donkey said we're best friends. I didn't argue. He wrote that down as a yes.", "The dragon guarded a princess for twenty years with no holiday. Now that's who should have a temper.", "\"How many ogres does it take to change a lightbulb?\" None. I don't want to see you in the dark either.", "The little lord held a contest for the tallest citizen. He was too short to sit on the jury.", "I stepped onto the porch this morning and took a deep breath. Three mosquitoes are still missing.", "Donkey saw the stars and asked, \"Who's that?\" I pointed out the Great Bear. He asked for an introduction.", "\"Who do you love more, Fiona or silence?\" Fiona. But don't tell silence.", "A fairy offered to make me handsome. I said no. Then I'd have to say hello to everyone.", "A mud bath, slugs for dinner, sunset over the bog. And you call yours a resort.", "Donkey found an echo in the ravine. He finally has someone on his level to talk to.", "\"Why do ogres live alone?\" Because two is already a queue for the swamp.", "A delegation of fairy tale creatures arrived. I asked who was in charge. They pointed at Donkey. Donkey pointed at me.", "The princess waited years for true love's kiss. She got it. Now she's waiting for him to take the rubbish out.", "I learned to say no. Then Donkey came over and I learned to say \"fine, but quickly\".", "\"What's for breakfast?\" \"Waffles!\" \"Donkey, this is my house.\" \"Then waffles for you too.\"", "The cat in boots left fur, scratches and an autograph on my armchair.", "Prince Handsome asked for my secret. I said, \"Never wash.\" He still thinks it was a metaphor.", "A frog with perfect pitch lives in my swamp. Since Donkey's concert she asks to be called just a frog.", "\"What did you want to be when you grew up?\" An ogre. Dreams come true.", "Donkey said, \"Let me tell a joke.\" I said, \"Let me.\" And here you are.", "A hundred knights marched into my swamp. Ninety-nine left. One stayed to help with the garden. Nice lad.", "Fiona is a princess by day and an ogre by night. I'm an ogre both shifts. That's called stability.", "\"Donkey, why are you walking backwards?\" \"So you can't say I'm following you.\"", "The mirror told me I'm no king. Fine. I have a swamp, and the king only has a mirror.", "The tax inspector came to list my property. He listed the swamp, got scared and left.", "I shouted in the forest, \"Is anybody there?\" The forest said, \"Not any more.\"", "\"Are you kind?\" Yes. Tell no one.", "Donkey started a diary. First entry: \"Today Shrek almost talked to me.\"", "Fairy tales end with \"happily ever after\". After that comes the home renovation.", "Donkey's children can fly and they can bray. Mostly they bray at me.", "\"What's your superpower?\" I can end any conversation just by arriving.", "A guest said my place was cosy. I checked him for a fever. No, just polite.", "The hundredth joke is the shortest one: Donkey said nothing.", "You're still reading? The games are down there. Go on. I need to be alone."];
+let last=-1;try{last=+sessionStorage.getItem('j')}catch(e){}
+function tell(){let i;do{i=Math.floor(Math.random()*J.length)}while(i===last&&J.length>1);last=i;try{sessionStorage.setItem('j',i)}catch(e){}
+  document.getElementById('jt').textContent=J[i];document.getElementById('jn').textContent='Joke '+(i+1)+' of '+J.length}
+document.getElementById('jb').onclick=tell;tell()})();
+// fireflies over the swamp
+(()=>{const c=document.getElementById('flies'),x=c.getContext('2d');let W,H,f=[];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}
+addEventListener('resize',size);size();
+for(let i=0;i<34;i++)f.push({x:Math.random(),y:Math.random(),a:Math.random()*6.28,s:.2+Math.random()*.5,p:Math.random()*6.28});
+function draw(t){x.clearRect(0,0,W,H);
+  for(const o of f){if(!still){o.a+=(Math.random()-.5)*.2;o.x+=Math.cos(o.a)*o.s/W;o.y+=Math.sin(o.a)*o.s/H;if(o.x<0)o.x=1;if(o.x>1)o.x=0;if(o.y<0)o.y=1;if(o.y>1)o.y=0}
+    const al=.35+.35*Math.sin(t/600+o.p),X=o.x*W,Y=o.y*H,g=x.createRadialGradient(X,Y,0,X,Y,14);
+    g.addColorStop(0,`rgba(233,242,122,${al})`);g.addColorStop(1,'rgba(233,242,122,0)');x.fillStyle=g;x.fillRect(X-14,Y-14,28,28)}
+  if(!still)requestAnimationFrame(draw)}
+requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
