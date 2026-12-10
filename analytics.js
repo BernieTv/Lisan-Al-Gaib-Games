@@ -11,7 +11,7 @@
 (function () {
    'use strict';
    var HOST = 'https://lisan-al-gaib-analytics.vercel.app';
-   var WEBSITE_ID = ''; // Umami → Websites → Lisan al-Gaib Games → Website ID
+   var WEBSITE_ID = '8add6398-742e-4222-aab4-edeef1cea30d'; // Umami → Websites → Lisan al-Gaib Games → Website ID
    var DOMAINS = ['lisan-al-gaib-games.vercel.app'];
    if (!WEBSITE_ID) return;
    if (DOMAINS.indexOf(location.hostname) < 0 && !/[?&]lg_analytics=1\b/.test(location.search)) return;
