@@ -19,6 +19,12 @@ It is a single `index.html` with no build step. Open it in a browser, or serve t
 python3 -m http.server 8000
 ```
 
+## Analytics
+
+Self-hosted Umami (the `mpatia-analytics` Vercel project), reached at https://lisan-al-gaib-analytics.vercel.app.
+`analytics.js` loads the tracker on the production domain only and reports which game was opened and joke requests.
+It stays off until `WEBSITE_ID` in that file is set to the ID of this site's entry in Umami.
+
 ## Adding a game
 
 Copy one of the `<a class="game">` blocks in `index.html`, change the link, title and text, and draw a new cover inside its `<svg>`.
